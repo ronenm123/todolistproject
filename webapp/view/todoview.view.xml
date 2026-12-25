@@ -1,0 +1,8 @@
+<mvc:View controllerName="todolistproject.controller.todoview"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <content />
+        <Input id="input" placeholder="{i18n>placeholder}" liveChange="onLiveChange" />
+    </Page>
+</mvc:View>
