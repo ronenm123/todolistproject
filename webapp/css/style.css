@@ -1,1 +1,12 @@
 /* Enter your custom styles here */
+.taskDone {
+  text-decoration: line-through;
+  color: var(--sapContent_LabelColor);
+  font-weight: normal;
+}
+.taskTitle[data-done="true"],
+.taskTitle[data-done="true"] .sapMTitle {
+    text-decoration: line-through;
+    color: var(--sapContent_LabelColor);
+    font-weight: normal;
+}

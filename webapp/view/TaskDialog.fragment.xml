@@ -1,0 +1,34 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:f="sap.ui.layout.form">
+
+  <Dialog id="taskDialog" title="{form>/dialogTitle}" contentWidth="22rem" draggable="true">
+    <content>
+      <f:SimpleForm editable="true" layout="ResponsiveGridLayout"
+                    labelSpanM="12" labelSpanL="12" labelSpanXL="12" labelSpanS="12"
+                    emptySpanM="0" emptySpanL="0" emptySpanXL="0"
+                    columnsM="1" columnsL="1" columnsXL="1">
+        <Label text="{i18n>fieldTitle}" required="true"/>
+        <Input id="titleInput" value="{form>/title}" maxLength="80"
+               valueState="{form>/titleState}"
+               valueStateText="{i18n>titleRequired}"
+               liveChange=".onTitleChange"/>
+        <Label text="{i18n>fieldDue}"/>
+        <DatePicker value="{form>/due}" valueFormat="yyyy-MM-dd" displayFormat="medium"/>
+        <Label text="{i18n>fieldPriority}"/>
+        <Select selectedKey="{form>/priority}">
+          <core:Item key="High" text="{i18n>prioHigh}"/>
+          <core:Item key="Medium" text="{i18n>prioMedium}"/>
+          <core:Item key="Low" text="{i18n>prioLow}"/>
+        </Select>
+      </f:SimpleForm>
+    </content>
+    <beginButton>
+      <Button text="{i18n>save}" type="Emphasized" press=".onSave"/>
+    </beginButton>
+    <endButton>
+      <Button text="{i18n>cancel}" press=".onCancel"/>
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

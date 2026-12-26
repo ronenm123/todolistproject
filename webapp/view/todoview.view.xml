@@ -1,8 +1,156 @@
-<mvc:View controllerName="todolistproject.controller.todoview"
-    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
-    xmlns="sap.m">
-    <Page id="page" title="{i18n>title}">
-        <content />
-        <Input id="input" placeholder="{i18n>placeholder}" liveChange="onLiveChange" />
-    </Page>
+<mvc:View
+    controllerName="todolistproject.controller.todoview"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    displayBlock="true"
+    xmlns="sap.m"
+>
+    <App id="app">
+        <Page
+            id="page"
+            title="{i18n>appTitle}"
+            class="sapUiResponsivePadding--header"
+        >
+            <headerContent>
+                <Avatar
+                    initials="MY"
+                    displaySize="XS"
+                    backgroundColor="Accent6"
+                />
+            </headerContent>
+
+            <subHeader>
+                <OverflowToolbar>
+                    <SearchField
+                        id="search"
+                        placeholder="{i18n>search}"
+                        liveChange=".onFilter"
+                        width="100%"
+                    />
+                </OverflowToolbar>
+            </subHeader>
+
+            <content>
+                <IconTabHeader
+                    id="tabs"
+                    selectedKey="all"
+                    select=".onFilter"
+                    mode="Inline"
+                >
+                    <items>
+                        <IconTabFilter
+                            key="all"
+                            text="{i18n>tabAll}"
+                        />
+                        <IconTabFilter
+                            key="open"
+                            text="{i18n>tabOpen}"
+                        />
+                        <IconTabFilter
+                            key="done"
+                            text="{i18n>tabDone}"
+                        />
+                    </items>
+                </IconTabHeader>
+
+                <List
+                    id="taskList"
+                    items="{/tasks}"
+                    noDataText="{i18n>noTasks}"
+                    class="sapUiResponsiveMargin"
+                >
+                    <headerToolbar>
+                        <Toolbar>
+                            <Title text="{i18n>listTitle}" />
+                            <ToolbarSpacer />
+                            <Text id="count" />
+                        </Toolbar>
+                    </headerToolbar>
+                    <CustomListItem>
+                        <HBox
+                            alignItems="Center"
+                            class="sapUiSmallMargin"
+                        >
+                            <CheckBox
+                                selected="{done}"
+                                select=".onToggle"
+                            />
+                            <VBox
+                                width="100%"
+                                class="sapUiTinyMarginBegin"
+                            >
+                              
+                                <Title
+                                    text="{title}"
+                                    wrapping="true"
+                                    class="taskTitle"
+                                >
+                                    <customData>
+                                        <core:CustomData
+                                            key="done"
+                                            value="{= String(${done}) }"
+                                            writeToDom="true"
+                                        />
+                                    </customData>
+                                </Title>
+                                <HBox alignItems="Center">
+                                    <Text
+                                        text="{= ${due} ? ${i18n>due} + ' ' + ${due} : ${i18n>noDue} }"
+                                        class="sapUiTinyMarginEnd"
+                                    />
+                                    <ObjectStatus
+                                        text="{priority}"
+                                        state="{path: 'priority', formatter: '.priorityState'}"
+                                        inverted="true"
+                                    />
+                                </HBox>
+                            </VBox>
+                            <Button
+                                icon="sap-icon://edit"
+                                type="Transparent"
+                                tooltip="{i18n>edit}"
+                                press=".onEdit"
+                            />
+                            <Button
+                                icon="sap-icon://duplicate"
+                                type="Transparent"
+                                tooltip="{i18n>copy}"
+                                press=".onCopy"
+                            />
+                            <Button
+                                icon="sap-icon://delete"
+                                type="Transparent"
+                                tooltip="{i18n>delete}"
+                                press=".onDelete"
+                            />
+                        </HBox>
+                    </CustomListItem>
+                </List>
+            </content>
+
+            <footer>
+                <OverflowToolbar>
+                    <ToolbarSpacer />
+                    <Button
+                        text="{i18n>create}"
+                        type="Emphasized"
+                        icon="sap-icon://add"
+                        press=".onCreate"
+                    />
+                    <Button
+                        text="{i18n>testbutton}"
+                        type="Emphasized"
+                        icon="sap-icon://write-new-document"
+                        press=".onTestButton"
+                    />
+                    <Button
+                        text="{i18n>refresh}"
+                        type="Emphasized"
+                        icon="sap-icon://refresh"
+                        press=".onRefreshButton"
+                    />
+                </OverflowToolbar>
+            </footer>
+        </Page>
+    </App>
 </mvc:View>
